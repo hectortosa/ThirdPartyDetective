@@ -172,7 +172,7 @@ gh attestation verify thirdpartydetective_1.0.0_linux-x64.tar.gz --repo hectorto
 
 This confirms the file was built by this repository's Release workflow from the `v1.0.0` tag, on a GitHub-hosted runner.
 
-**From source.** [`install-from-source.sh`](install-from-source.sh) packs your working copy and installs it as a .NET global tool (needs the .NET 10 SDK).
+**From source.** [`install-from-source.sh`](install-from-source.sh) packs your working copy and installs it as a .NET global tool (needs the .NET 11 SDK that `global.json` pins; the tool targets .NET 10).
 
 ## Usage
 

@@ -7,7 +7,7 @@
 # .deps.json lists the same packages the single-file executable bundles.
 #
 # Usage: scripts/generate-sbom.sh <rid> <sbom.spdx.json>
-# Needs the .NET 10 SDK and trivy.
+# Needs the .NET 11 SDK (global.json) and trivy.
 
 set -euo pipefail
 
