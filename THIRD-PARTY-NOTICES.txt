@@ -199,7 +199,7 @@ This software incorporates components from the projects listed below.
 
 ------------------------------------------------------------
 
-29. System.CommandLine 2.0.13
+29. System.CommandLine 3.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
