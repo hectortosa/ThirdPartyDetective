@@ -1,5 +1,6 @@
 using System.Formats.Tar;
 using System.IO.Compression;
+using System.Net;
 using System.Text;
 using Microsoft.Extensions.Logging;
 
@@ -69,7 +70,10 @@ internal static class PackageArchive
             using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
             if (!response.IsSuccessStatusCode)
             {
-                logger.LogDebug("Could not download {Url}: {Status}", url, response.StatusCode);
+                if (response.StatusCode == HttpStatusCode.NotFound)
+                    logger.LogDebug("Could not download {Url}: {Status}", url, response.StatusCode);
+                else
+                    logger.LogWarning("Could not download {Url}: HTTP {Status}", url, (int)response.StatusCode);
                 return null;
             }
             if (response.Content.Headers.ContentLength > MaxDownloadBytes)
@@ -96,7 +100,7 @@ internal static class PackageArchive
         catch (Exception ex) when (ex is HttpRequestException ||
                                    (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
-            logger.LogDebug(ex, "Download of {Url} failed", url);
+            logger.LogWarning("Download of {Url} failed: {Reason}", url, ex.Message);
             return null;
         }
     }

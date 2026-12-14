@@ -59,6 +59,18 @@ public class RunLoggingTests
     }
 
     [Fact]
+    public async Task A_registry_that_stays_busy_fails_the_run_and_the_log_says_why()
+    {
+        var (exitCode, run) = await RunAgainstABusyRegistryAsync(failures: 3);
+        using (run)
+        {
+            Assert.Equal(2, exitCode);
+            Assert.Equal(3, run.Http.RequestedUrls.Count(url => url == SomePackageRegistrationUrl));
+            Assert.Contains("Warning: NuGet license lookup failed for Some.Package@1.0.0: HTTP 503", run.Logs.Lines);
+        }
+    }
+
+    [Fact]
     public async Task Per_request_HTTP_lines_are_left_out_by_default()
     {
         var lines = await RunWithRegistryFallbackAsync();
