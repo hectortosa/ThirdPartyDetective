@@ -12,6 +12,7 @@ internal sealed class FakeHttpHandler : HttpMessageHandler
 {
     private readonly IReadOnlyDictionary<string, RecordedResponse> _responses;
     private readonly ConcurrentQueue<string> _requests = new();
+    private readonly ConcurrentDictionary<string, (HttpStatusCode Status, int Remaining)> _failures = new();
 
     private FakeHttpHandler(IReadOnlyDictionary<string, RecordedResponse> responses)
     {
@@ -36,10 +37,23 @@ internal sealed class FakeHttpHandler : HttpMessageHandler
 
     public IReadOnlyList<string> RequestedUrls => _requests.ToArray();
 
+    // Answers the first `times` requests for `url` with `status`, as a busy registry does.
+    public FakeHttpHandler FailFirst(string url, HttpStatusCode status, int times)
+    {
+        _failures[url] = (status, times);
+        return this;
+    }
+
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         var url = request.RequestUri!.OriginalString;
         _requests.Enqueue(url);
+
+        if (_failures.TryGetValue(url, out var failure) && failure.Remaining > 0)
+        {
+            _failures[url] = failure with { Remaining = failure.Remaining - 1 };
+            return Task.FromResult(new HttpResponseMessage(failure.Status) { RequestMessage = request });
+        }
 
         if (!_responses.TryGetValue(url, out var recorded))
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound) { RequestMessage = request });
