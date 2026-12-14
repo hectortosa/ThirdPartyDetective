@@ -134,7 +134,7 @@ brew install hectortosa/tap/thirdpartydetective
 **Download and verify:**
 
 ```bash
-V=1.0.0 RID=linux-x64   # or linux-arm64, osx-arm64, osx-x64
+V=1.0.1 RID=linux-x64   # or linux-arm64, osx-arm64, osx-x64
 base=https://github.com/hectortosa/ThirdPartyDetective/releases/download/v$V
 curl -fsSLO "$base/thirdpartydetective_${V}_${RID}.tar.gz"
 curl -fsSLO "$base/SHA256SUMS"
@@ -146,7 +146,7 @@ tar -xzf "thirdpartydetective_${V}_${RID}.tar.gz" thirdpartydetective
 Then move `thirdpartydetective` to a directory on your `PATH`. On Windows, in PowerShell:
 
 ```powershell
-$V = "1.0.0"
+$V = "1.0.1"
 $base = "https://github.com/hectortosa/ThirdPartyDetective/releases/download/v$V"
 Invoke-WebRequest "$base/thirdpartydetective_${V}_win-x64.zip" -OutFile thirdpartydetective.zip
 (Get-FileHash thirdpartydetective.zip -Algorithm SHA256).Hash.ToLower()   # compare with the line in SHA256SUMS
@@ -157,8 +157,8 @@ Expand-Archive thirdpartydetective.zip -DestinationPath thirdpartydetective
 **Pinned, for CI, with [`install.sh`](install.sh).** `SHA256SUMS` downloaded next to an archive only proves the download is complete. In CI, keep the archive's hash in your repository (or a CI variable) and let `install.sh` check it, so a changed release asset fails the job:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/hectortosa/ThirdPartyDetective/v1.0.0/install.sh
-TPD_VERSION=1.0.0 TPD_SHA256=<sha256 of the archive for this platform> bash install.sh
+curl -fsSLO https://raw.githubusercontent.com/hectortosa/ThirdPartyDetective/v1.0.1/install.sh
+TPD_VERSION=1.0.1 TPD_SHA256=<sha256 of the archive for this platform> bash install.sh
 ```
 
 It detects the platform, downloads the archive from the release, checks the hash before extracting anything, and installs the executable into `TPD_INSTALL_DIR` (default `~/.local/bin`). `TPD_ARCHIVE` installs from a local copy of the archive instead, for offline mirrors. Fetch the script from the release's tag, as above, not from `main`.
@@ -166,13 +166,13 @@ It detects the platform, downloads the archive from the release, checks the hash
 **Verifying provenance.** Every release file is attested by the workflow that built it. With the [GitHub CLI](https://cli.github.com/):
 
 ```bash
-gh attestation verify thirdpartydetective_1.0.0_linux-x64.tar.gz --repo hectortosa/ThirdPartyDetective \
-  --signer-workflow hectortosa/ThirdPartyDetective/.github/workflows/release.yml --source-ref refs/tags/v1.0.0
+gh attestation verify thirdpartydetective_1.0.1_linux-x64.tar.gz --repo hectortosa/ThirdPartyDetective \
+  --signer-workflow hectortosa/ThirdPartyDetective/.github/workflows/release.yml --source-ref refs/tags/v1.0.1
 ```
 
-This confirms the file was built by this repository's Release workflow from the `v1.0.0` tag, on a GitHub-hosted runner.
+This confirms the file was built by this repository's Release workflow from the `v1.0.1` tag, on a GitHub-hosted runner.
 
-**From source.** [`install-from-source.sh`](install-from-source.sh) packs your working copy and installs it as a .NET global tool (needs the .NET 10 SDK).
+**From source.** [`install-from-source.sh`](install-from-source.sh) packs your working copy and installs it as a .NET global tool (needs the .NET 11 SDK that `global.json` pins; the tool targets .NET 10).
 
 ## Usage
 

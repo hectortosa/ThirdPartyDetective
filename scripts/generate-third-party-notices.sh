@@ -8,7 +8,7 @@
 # their notices.
 #
 # Usage: scripts/generate-third-party-notices.sh <notices.txt> [<sbom.spdx.json>]
-# Needs the .NET 10 SDK, trivy and network access (NuGet registry fallback).
+# Needs the .NET 11 SDK (global.json), trivy and network access (NuGet registry fallback).
 
 set -euo pipefail
 

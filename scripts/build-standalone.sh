@@ -12,7 +12,7 @@
 #
 # Build the macOS executables on macOS: Apple silicon runs only signed code, and
 # the SDK signs the executable (ad hoc) when it publishes on macOS.
-# Needs the .NET 10 SDK and jq; tar, or zip / 7z for win-x64.
+# Needs the .NET 11 SDK (global.json) and jq; tar, or zip / 7z for win-x64.
 
 set -euo pipefail
 
