@@ -3,196 +3,196 @@ THIRD PARTY SOFTWARE NOTICES AND INFORMATION
 
 This software incorporates components from the projects listed below.
 
-1. Microsoft.Extensions.Configuration 10.0.13
+1. Microsoft.Extensions.Configuration 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-2. Microsoft.Extensions.Configuration.Abstractions 10.0.13
+2. Microsoft.Extensions.Configuration.Abstractions 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-3. Microsoft.Extensions.Configuration.Binder 10.0.13
+3. Microsoft.Extensions.Configuration.Binder 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-4. Microsoft.Extensions.Configuration.CommandLine 10.0.13
+4. Microsoft.Extensions.Configuration.CommandLine 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-5. Microsoft.Extensions.Configuration.EnvironmentVariables 10.0.13
+5. Microsoft.Extensions.Configuration.EnvironmentVariables 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-6. Microsoft.Extensions.Configuration.FileExtensions 10.0.13
+6. Microsoft.Extensions.Configuration.FileExtensions 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-7. Microsoft.Extensions.Configuration.Json 10.0.13
+7. Microsoft.Extensions.Configuration.Json 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-8. Microsoft.Extensions.Configuration.UserSecrets 10.0.13
+8. Microsoft.Extensions.Configuration.UserSecrets 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-9. Microsoft.Extensions.DependencyInjection 10.0.13
+9. Microsoft.Extensions.DependencyInjection 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-10. Microsoft.Extensions.DependencyInjection.Abstractions 10.0.13
+10. Microsoft.Extensions.DependencyInjection.Abstractions 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-11. Microsoft.Extensions.Diagnostics 10.0.13
+11. Microsoft.Extensions.Diagnostics 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-12. Microsoft.Extensions.Diagnostics.Abstractions 10.0.13
+12. Microsoft.Extensions.Diagnostics.Abstractions 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-13. Microsoft.Extensions.FileProviders.Abstractions 10.0.13
+13. Microsoft.Extensions.FileProviders.Abstractions 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-14. Microsoft.Extensions.FileProviders.Physical 10.0.13
+14. Microsoft.Extensions.FileProviders.Physical 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-15. Microsoft.Extensions.FileSystemGlobbing 10.0.13
+15. Microsoft.Extensions.FileSystemGlobbing 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-16. Microsoft.Extensions.Hosting 10.0.13
+16. Microsoft.Extensions.Hosting 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-17. Microsoft.Extensions.Hosting.Abstractions 10.0.13
+17. Microsoft.Extensions.Hosting.Abstractions 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-18. Microsoft.Extensions.Http 10.0.13
+18. Microsoft.Extensions.Http 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-19. Microsoft.Extensions.Logging 10.0.13
+19. Microsoft.Extensions.Logging 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-20. Microsoft.Extensions.Logging.Abstractions 10.0.13
+20. Microsoft.Extensions.Logging.Abstractions 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-21. Microsoft.Extensions.Logging.Configuration 10.0.13
+21. Microsoft.Extensions.Logging.Configuration 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-22. Microsoft.Extensions.Logging.Console 10.0.13
+22. Microsoft.Extensions.Logging.Console 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-23. Microsoft.Extensions.Logging.Debug 10.0.13
+23. Microsoft.Extensions.Logging.Debug 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-24. Microsoft.Extensions.Logging.EventLog 10.0.13
+24. Microsoft.Extensions.Logging.EventLog 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-25. Microsoft.Extensions.Logging.EventSource 10.0.13
+25. Microsoft.Extensions.Logging.EventSource 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-26. Microsoft.Extensions.Options 10.0.13
+26. Microsoft.Extensions.Options 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-27. Microsoft.Extensions.Options.ConfigurationExtensions 10.0.13
+27. Microsoft.Extensions.Options.ConfigurationExtensions 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
 
 ------------------------------------------------------------
 
-28. Microsoft.Extensions.Primitives 10.0.13
+28. Microsoft.Extensions.Primitives 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
@@ -206,7 +206,35 @@ This software incorporates components from the projects listed below.
 
 ------------------------------------------------------------
 
-30. System.Diagnostics.EventLog 10.0.13
+30. System.Diagnostics.DiagnosticSource 11.0.1
+   Copyright: © Microsoft Corporation. All rights reserved.
+   License: MIT (see Appendix A)
+   License URL: https://licenses.nuget.org/MIT
+
+------------------------------------------------------------
+
+31. System.Diagnostics.EventLog 11.0.1
+   Copyright: © Microsoft Corporation. All rights reserved.
+   License: MIT (see Appendix A)
+   License URL: https://licenses.nuget.org/MIT
+
+------------------------------------------------------------
+
+32. System.IO.Pipelines 11.0.1
+   Copyright: © Microsoft Corporation. All rights reserved.
+   License: MIT (see Appendix A)
+   License URL: https://licenses.nuget.org/MIT
+
+------------------------------------------------------------
+
+33. System.Text.Encodings.Web 11.0.1
+   Copyright: © Microsoft Corporation. All rights reserved.
+   License: MIT (see Appendix A)
+   License URL: https://licenses.nuget.org/MIT
+
+------------------------------------------------------------
+
+34. System.Text.Json 11.0.1
    Copyright: © Microsoft Corporation. All rights reserved.
    License: MIT (see Appendix A)
    License URL: https://licenses.nuget.org/MIT
