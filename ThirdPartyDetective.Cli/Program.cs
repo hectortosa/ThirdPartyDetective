@@ -334,15 +334,20 @@ class Program
                 services.AddSingleton<ILicenseAnalyzer, LicenseAnalyzer>();
                 services.AddSingleton<IOutputGenerator, OutputGenerator>();
 
+                services.AddTransient<TransientRetryHandler>();
                 services.AddHttpClient<NuGetLicenseLookup>(ConfigureRegistryClient)
-                    .ConfigurePrimaryHttpMessageHandler(CreateDecompressingHandler);
+                    .ConfigurePrimaryHttpMessageHandler(CreateDecompressingHandler)
+                    .AddHttpMessageHandler<TransientRetryHandler>();
                 services.AddHttpClient<NpmLicenseLookup>(ConfigureRegistryClient)
-                    .ConfigurePrimaryHttpMessageHandler(CreateDecompressingHandler);
+                    .ConfigurePrimaryHttpMessageHandler(CreateDecompressingHandler)
+                    .AddHttpMessageHandler<TransientRetryHandler>();
                 services.AddHttpClient<PyPiLicenseLookup>(ConfigureRegistryClient)
-                    .ConfigurePrimaryHttpMessageHandler(CreateDecompressingHandler);
+                    .ConfigurePrimaryHttpMessageHandler(CreateDecompressingHandler)
+                    .AddHttpMessageHandler<TransientRetryHandler>();
                 // Redirects are followed by LicenseTextDetector itself, so each hop is checked.
                 services.AddHttpClient<LicenseTextDetector>(ConfigureRegistryClient)
-                    .ConfigurePrimaryHttpMessageHandler(() => CreateDecompressingHandler(allowAutoRedirect: false));
+                    .ConfigurePrimaryHttpMessageHandler(() => CreateDecompressingHandler(allowAutoRedirect: false))
+                    .AddHttpMessageHandler<TransientRetryHandler>();
 
                 services.AddSingleton<ILicenseLookup>(sp => sp.GetRequiredService<NuGetLicenseLookup>());
                 services.AddSingleton<ILicenseLookup>(sp => sp.GetRequiredService<NpmLicenseLookup>());
@@ -359,7 +364,8 @@ class Program
 
     private static void ConfigureRegistryClient(HttpClient client)
     {
-        client.Timeout = TimeSpan.FromSeconds(10);
+        // Each attempt has its own timeout in TransientRetryHandler; this one bounds them all.
+        client.Timeout = TransientRetryHandler.MaxTotalTime;
         client.DefaultRequestHeaders.Add("User-Agent", $"ThirdPartyDetective/{ToolVersion.Current}");
     }
 

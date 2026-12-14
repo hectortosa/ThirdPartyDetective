@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
@@ -50,7 +51,12 @@ public class PyPiLicenseLookup : ILicenseLookup
             Metadata metadata;
             using (var response = await _http.GetAsync(url, cancellationToken))
             {
-                if (!response.IsSuccessStatusCode) return null;
+                if (!response.IsSuccessStatusCode)
+                {
+                    if (response.StatusCode != HttpStatusCode.NotFound)
+                        _logger.LogWarning("PyPI license lookup failed for {Name}@{Version}: HTTP {Status}", name, version, (int)response.StatusCode);
+                    return null;
+                }
                 await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
                 using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
                 if (!doc.RootElement.TryGetProperty("info", out var info) || info.ValueKind != JsonValueKind.Object) return null;
@@ -62,7 +68,7 @@ public class PyPiLicenseLookup : ILicenseLookup
         catch (Exception ex) when (ex is HttpRequestException or JsonException or InvalidDataException ||
                                    (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
-            _logger.LogDebug(ex, "PyPI license lookup failed for {Name}@{Version}", name, version);
+            _logger.LogWarning("PyPI license lookup failed for {Name}@{Version}: {Reason}", name, version, ex.Message);
             return null;
         }
     }

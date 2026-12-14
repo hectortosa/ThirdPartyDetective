@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 
@@ -31,7 +32,11 @@ public class NuGetLicenseLookup : ILicenseLookup
         try
         {
             using var response = await _http.GetAsync(url, cancellationToken);
-            if (!response.IsSuccessStatusCode) return null;
+            if (!response.IsSuccessStatusCode)
+            {
+                LogFailedResponse(response, name, version);
+                return null;
+            }
 
             await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
@@ -47,7 +52,11 @@ public class NuGetLicenseLookup : ILicenseLookup
                 if (string.IsNullOrEmpty(innerUrl)) return null;
 
                 using var innerResponse = await _http.GetAsync(innerUrl, cancellationToken);
-                if (!innerResponse.IsSuccessStatusCode) return null;
+                if (!innerResponse.IsSuccessStatusCode)
+                {
+                    LogFailedResponse(innerResponse, name, version);
+                    return null;
+                }
                 await using var innerStream = await innerResponse.Content.ReadAsStreamAsync(cancellationToken);
                 using var innerDoc = await JsonDocument.ParseAsync(innerStream, cancellationToken: cancellationToken);
                 return await ExtractLicenseAsync(innerDoc.RootElement, name, version, cancellationToken);
@@ -58,9 +67,17 @@ public class NuGetLicenseLookup : ILicenseLookup
         catch (Exception ex) when (ex is HttpRequestException or JsonException ||
                                    (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
-            _logger.LogDebug(ex, "NuGet license lookup failed for {Name}@{Version}", name, version);
+            _logger.LogWarning("NuGet license lookup failed for {Name}@{Version}: {Reason}", name, version, ex.Message);
             return null;
         }
+    }
+
+    // A 404 is an answer (the registry has no such version); anything else is a failure
+    // that leaves the license unresolved, so it is reported.
+    private void LogFailedResponse(HttpResponseMessage response, string name, string version)
+    {
+        if (response.StatusCode != HttpStatusCode.NotFound)
+            _logger.LogWarning("NuGet license lookup failed for {Name}@{Version}: HTTP {Status}", name, version, (int)response.StatusCode);
     }
 
     // NuGet's normalized version string, as used in registration and flat-container

@@ -309,7 +309,7 @@ What is never guessed:
 - A repository's default branch is probed for a LICENSE only when the package declares nothing and ships no license file, and the result is flagged as not necessarily matching the version.
 - Several license files with no declared expression (dual licensing, vendored code) are printed but not combined into an expression; record the decision in `.tpd-overrides.json`.
 
-Registry fallback never replaces a license the SBOM declares. Archives are downloaded only from the registries' own hosts (`api.nuget.org`, `registry.npmjs.org`, `files.pythonhosted.org`), and license URLs are followed only to public code hosts and license sites (GitHub, GitLab, Bitbucket, opensource.org, spdx.org, apache.org, gnu.org).
+Registry fallback never replaces a license the SBOM declares. Archives are downloaded only from the registries' own hosts (`api.nuget.org`, `registry.npmjs.org`, `files.pythonhosted.org`), and license URLs are followed only to public code hosts and license sites (GitHub, GitLab, Bitbucket, opensource.org, spdx.org, apache.org, gnu.org). A request that gets a 408, 429 or 5xx answer, drops its connection or gets no answer within 10 seconds is tried up to three times, waiting 1 s, then 2 s, or as long as the registry's `Retry-After` asks, up to 10 s. When a registry lookup or an archive download still fails, a warning names the package or archive and the reason, and the license stays unresolved.
 
 Trivy writes a placeholder sentence (`This component is licensed under "..."`) as the text of licenses it only knows by name; TPD treats it as no text and uses the package's own license file, or reports the text as missing.
 

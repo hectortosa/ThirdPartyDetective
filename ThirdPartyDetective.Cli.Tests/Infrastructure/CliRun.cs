@@ -6,6 +6,7 @@ using Microsoft.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using ThirdPartyDetective.Cli.Services;
+using ThirdPartyDetective.Cli.Services.Registry;
 
 namespace ThirdPartyDetective.Cli.Tests.Infrastructure;
 
@@ -86,6 +87,9 @@ internal sealed class CliRun : IDisposable
                 NullLogger<LicenseTextProvider>.Instance));
             services.ConfigureAll<HttpClientFactoryOptions>(options =>
                 options.HttpMessageHandlerBuilderActions.Add(builder => builder.PrimaryHandler = Http));
+            // The tool's retry pipeline, without the backoff waits.
+            services.AddTransient(sp => new TransientRetryHandler(
+                sp.GetRequiredService<ILogger<TransientRetryHandler>>(), (_, _) => Task.CompletedTask, TransientRetryHandler.AttemptTimeout));
         });
     }
 
